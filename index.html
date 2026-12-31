@@ -3,10 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Colin Jarvis</title>
+  <title>Crank's Collection of Odds and Ends</title>
+
+  <style>
+    @font-face {
+      font-family: "king";
+      src: url("Fonts/KIN668.TTF") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "VGA";
+      src: url("Fonts/VGA.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #4f6b34; /* shows while the photo loads */
+      color: black;
+      font-family: "VGA", serif;
+    }
+
+    /* Background photo: stays still and fills any screen shape */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("Pipes%20dithered%206.png") center / cover no-repeat;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #942d00;
+      outline-offset: 2px;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      padding: 16px;
+    }
+
+    /* ---------- Title box ---------- */
+
+    .overlay-text {
+      position: relative;
+      width: 100%;
+      max-width: 506px;
+      padding: 20px 20px 24px;
+      background-color: #c3673f;
+      border: 3px outset #F2F0DF;
+      border-radius: 8px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+      font-family: "king", serif;
+    }
+
+    .overlay-text h1 {
+      margin-bottom: 15px;
+      padding-right: 70px; /* room for the computer */
+      line-height: 1.15;
+    }
+
+    .small-title {
+      font-size: clamp(20px, 6vw, 30px);
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    .large-title {
+      font-size: clamp(34px, 10vw, 50px);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .welcome {
+      margin-bottom: 15px;
+      padding-left: 6%;
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    .motto {
+      font-size: 12px;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .cpu-icon {
+      position: absolute;
+      top: 22px;
+      right: 17px;
+      width: clamp(56px, 16vw, 80px);
+      height: auto;
+    }
+
+    /* ---------- Sidebar ---------- */
+
+    .sidebar {
+      width: calc(100% - 32px);
+      max-width: 320px;
+      margin-left: 16px;
+      padding: 15px;
+      background-color: #F2F0DF;
+      border: 3px outset #942d00;
+      border-radius: 8px;
+      box-shadow: 2px -2px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Overlap the title box, only when there is one */
+    .overlay-text + .sidebar {
+      position: relative;
+      margin-top: -22px;
+    }
+
+    .sidebar a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px; /* big enough to tap */
+      margin-bottom: 12px;
+      padding: 4px;
+      color: black;
+      background-color: #D9D9D9;
+      border-radius: 5px;
+      font-size: 18px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.3s ease-in-out, transform 0.2s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a:focus-visible {
+      background-color: #8E9E82;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .oak-link-group {
+      margin-bottom: 12px;
+    }
+
+    .group-label {
+      margin: 0 0 6px 2px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .oak-link-group a {
+      margin-left: 10px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .oak-link-group a:last-child {
+      margin-bottom: 0;
+    }
+
+    .messenger-pigeon {
+      position: absolute;
+      top: 50%;
+      right: -12px;
+      width: 50px;
+      height: 50px;
+      transform: translateY(-50%);
+    }
+
+    /* ---------- Laptops and up: narrower sidebar ---------- */
+
+    @media (min-width: 1000px) {
+      .page {
+        padding: 20px;
+      }
+
+      .sidebar {
+        width: 210px;
+        margin-left: 22px;
+      }
+
+      .sidebar a {
+        min-height: 26px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Colin Jarvis</h1>
-  <p>Site coming soon.</p>
+  <div class="page">
+
+    <header class="overlay-text">
+      <h1><span class="small-title">...from the</span> <span class="large-title">Coin Jar</span></h1>
+      <p class="welcome">welcome in, find a chair and get cozy (•˕ •マ.ᐟ</p>
+      <p class="motto">chopping my wood, carrying my water</p>
+      <img class="cpu-icon" src="computer%204.gif" alt="">
+    </header>
+
+    <nav class="sidebar" aria-label="Main menu">
+      <a href="https://fromthecoinjar.neocities.org/DigiScrapbook">Digi-Scrapbook</a>
+      <a href="https://fromthecoinjar.neocities.org/Art">Art and Prints</a>
+      <a href="mailto:coinjar5225@gmail.com">Email <img class="messenger-pigeon" src="pigeon.gif" alt=""></a>
+      <a href="https://fromthecoinjar.neocities.org/Surf">Surfing</a>
+
+      <div class="oak-link-group">
+        <p class="group-label">Oaks:</p>
+        <a href="https://fromthecoinjar.neocities.org/HistoricOaks">├ Historic Oaks</a>
+        <a href="https://fromthecoinjar.neocities.org/OneTree">└ Oaks and Ink</a>
+      </div>
+
+      <a href="https://fromthecoinjar.neocities.org/formerly-currently">formerly currently</a>
+      <a href="https://fromthecoinjar.neocities.org/site-updates">my log / site updates</a>
+      <a href="https://fromthecoinjar.neocities.org/GuestBook">Guest Book</a>
+    </nav>
+
+  </div>
 </body>
 </html>
