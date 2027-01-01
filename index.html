@@ -5,209 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Colin Jarvis</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap">
-
-  <style>
-    @font-face {
-      font-family: "VGA";
-      src: url("Fonts/VGA.ttf") format("truetype");
-      font-display: swap;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    body {
-      min-height: 100vh;
-      background-color: #2a1f22; /* shows while the photo loads */
-      color: black;
-      font-family: "VGA", monospace;
-    }
-
-    /* Background photo: stays still and fills any screen shape */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: url("blue-oak.jpg") 36% center / cover no-repeat; /* 36% keeps the oak beside the menu on phones */
-    }
-
-    .page {
-      padding: 16px;
-    }
-
-    /* ---------- Title box ---------- */
-
-    .title-box {
-      max-width: 506px;
-      padding: 14px 16px 30px;
-      background-color: #c3673f;
-      border: 3px outset #F2F0DF;
-      border-radius: 8px;
-      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-      font-family: "Yuji Syuku", serif;
-    }
-
-    .title-box h1 {
-      margin-bottom: 6px;
-      font-size: clamp(20px, 6.5vw, 40px);
-      font-weight: normal;
-      line-height: 1.15;
-      -webkit-text-stroke: 0.6px black; /* makes the name a little bolder */
-    }
-
-    .title-box p {
-      color: #2b1208;
-      font-size: 14px;
-    }
-
-    /* ---------- Menu ---------- */
-
-    .sidebar {
-      position: relative;
-      width: 226px;
-      margin: -22px 0 0 12px; /* overlaps the title box */
-      padding: 12px;
-      background-color: #F2F0DF;
-      border: 3px outset #942d00;
-      border-radius: 8px;
-      box-shadow: 2px -2px 3px rgba(0, 0, 0, 0.5);
-    }
-
-    .sidebar a,
-    .sidebar summary {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-height: 40px; /* big enough to tap */
-      margin-bottom: 8px;
-      padding: 4px 12px;
-      color: black;
-      background-color: #D9D9D9;
-      border-radius: 5px;
-      font-size: 16px;
-      text-decoration: none;
-      transition: background-color 0.3s ease-in-out, transform 0.2s;
-    }
-
-    .sidebar > a:last-child {
-      margin-bottom: 0;
-    }
-
-    .sidebar a:hover,
-    .sidebar a:focus-visible,
-    .sidebar summary:hover,
-    .sidebar summary:focus-visible {
-      background-color: #8E9E82;
-      color: white;
-    }
-
-    .sidebar a:hover,
-    .sidebar a:focus-visible {
-      transform: scale(1.05);
-    }
-
-    .sidebar a:focus-visible,
-    .sidebar summary:focus-visible {
-      outline: 3px solid #942d00;
-      outline-offset: 2px;
-    }
-
-    /* Projects drop-down */
-
-    .sidebar summary {
-      justify-content: space-between; /* keeps the + or - on the right */
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .sidebar summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .sidebar summary::after {
-      content: "+";
-    }
-
-    .sidebar details[open] summary::after {
-      content: "-";
-    }
-
-    .sidebar details a {
-      margin: 0 0 6px 10px;
-      padding: 4px 4px 4px 8px;
-      white-space: nowrap;
-    }
-
-    .sidebar details a:last-child {
-      margin-bottom: 12px;
-    }
-
-    .pigeon {
-      position: absolute;
-      top: 50%;
-      right: -12px;
-      width: 50px;
-      height: 50px;
-      transform: translateY(-50%);
-    }
-
-    /* ---------- Laptops and desktops ---------- */
-
-    @media (min-width: 1000px) {
-      body::before {
-        background-position: center;
-      }
-
-      .page {
-        padding: 20px;
-      }
-
-      .title-box {
-        padding: 20px 20px 39px;
-      }
-
-      .title-box h1 {
-        margin-bottom: 15px;
-      }
-
-      .title-box p {
-        font-size: 16px;
-      }
-
-      .sidebar {
-        width: 260px;
-        margin-left: 22px;
-        padding: 15px;
-      }
-
-      .sidebar a,
-      .sidebar summary {
-        min-height: 26px;
-        margin-bottom: 12px;
-        font-size: 18px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
 
     <header class="title-box">
       <h1>Colin McCurdy Jarvis</h1>
-      <p>Oak ecology and restoration | M.S. student, USF</p>
+      <p><b>Oak &amp; Forest Ecology | GIS &amp; Data Analysis</b><br>M.S. Candidate, University of San Francisco</p>
     </header>
 
     <nav class="sidebar" aria-label="Main menu">
 
       <!-- Use ├ for each project and └ for the last one -->
+      <button type="button" popovertarget="about">About</button>
       <a href="research.html">Research</a>
       <details open>
         <summary>Projects</summary>
@@ -222,6 +33,17 @@
       <a href="mailto:colin.mc.jarvis@gmail.com">Mail <img class="pigeon" src="pigeon.gif" alt=""></a>
 
     </nav>
+
+    <!-- Opens when About is clicked. Closes with the Close button, the Esc key, or a click outside it -->
+    <aside class="about" id="about" popover aria-labelledby="about-title">
+      <button type="button" popovertarget="about" popovertargetaction="hide">Close</button>
+      <h2 id="about-title">About</h2>
+      <img class="about-photo" src="about.jpg" alt="Colin Jarvis speaking at a podium at the AGU Annual Meeting">
+      <p>I am an M.S. candidate in Environmental Management at the University of San Francisco, with a focus on forest ecology, spatial analysis, and land management. I am particularly interested in oak (<i>Quercus</i> spp.) ecology. From propagating saplings at home to spatially modeling entire landscapes, I hope to support the resilience of oaks near and far.</p>
+      <p>In partnership with the Midpeninsula Regional Open Space District, I study what drives evergreen oak growth using tree-mounted dendrometers, and for my Master's Project I am mapping sudden oak death (<i>Phytophthora ramorum</i>) risk across the Bay Area in ArcGIS Pro.</p>
+      <p>Before grad school, I spent two years as a Climate Corps fellow, designing Oregon's first Climate Stewards course. Most recently, I served as acting crew lead for a field team working in remote terrain.</p>
+      <p>I am interested in roles and research in forest ecology, restoration, and conservation.</p>
+    </aside>
 
   </div>
 </body>
