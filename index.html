@@ -5,12 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Colin Jarvis</title>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap">
+  
   <style>
-    @font-face {
-      font-family: "king";
-      src: url("Fonts/KIN668.TTF") format("truetype");
-      font-display: swap;
-    }
 
     @font-face {
       font-family: "VGA";
@@ -67,12 +64,11 @@
       border: 3px outset #F2F0DF;
       border-radius: 8px;
       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-      font-family: "king", serif;
+      font-family: "Yuji Syuku", serif;
     }
 
     .overlay-text h1 {
       margin-bottom: 15px;
-      padding-right: 70px; /* room for the computer */
       line-height: 1.15;
     }
 
@@ -82,18 +78,19 @@
       font-style: italic;
     }
 
-    .large-title {
-      font-size: clamp(34px, 10vw, 50px);
-      font-weight: bold;
-      white-space: nowrap;
+        .large-title {
+      font-size: clamp(20px, 6.5vw, 40px);
+      font-weight: normal;
+      -webkit-text-stroke: 0.6px black;
     }
 
-    .welcome {
-      margin-bottom: 15px;
-      padding-left: 6%;
-      font-size: 18px;
-      font-style: italic;
-    }
+          .welcome {
+        margin-bottom: 15px;
+        padding-left: 0;
+        font-size: 16px;
+        font-style: normal;
+        color: #2b1208;
+      }
 
     .motto {
       font-size: 12px;
@@ -189,7 +186,7 @@
       }
 
       .sidebar {
-        width: 210px;
+        width: 260px;
         margin-left: 22px;
       }
 
@@ -204,21 +201,32 @@
 
     <header class="overlay-text">
       <h1> <span class="large-title">Colin McCurdy Jarvis</span></h1>
+      <p class="welcome">Oak ecology and restoration | M.S. student, University of San Francisco</p>
      <!-- <p class="welcome">welcome in, find a chair and get cozy (•˕ •マ.ᐟ</p>
       <p class="motto">chopping my wood, carrying my water</p> -->
     </header>
 
     <nav class="sidebar" aria-label="Main menu">
-      <a href="https://fromthecoinjar.neocities.org/DigiScrapbook">Digi-Scrapbook</a>
-      <a href="https://fromthecoinjar.neocities.org/Art">Art and Prints</a>
+     
+      <a href="">Research</a>
+      <div class="oak-link-group">
+        <p class="group-label">Projects:</p>
+        <a href="https://fromthecoinjar.neocities.org/DigiScrapbook">├ Digital Scrapbook</a>
+      
+
+      </div>
+      
+      <a href="resume.pdf">Resume</a>
 
       <div class="oak-link-group">
         <p class="group-label">Oaks:</p>
+        <a href="https://arcg.is/19LCa08">└ Sudden Oak Death</a>
         <a href="https://fromthecoinjar.neocities.org/HistoricOaks">├ Historic Oaks</a>
-        <a href="https://fromthecoinjar.neocities.org/OneTree">└ Oak Ink Prints</a>
+        <a href="https://fromthecoinjar.neocities.org/Art">└ Oak Ink Prints</a>
       </div>
 
-      <a href="mailto:colin.mc.jarvis@gmail.com">Contact <img class="messenger-pigeon" src="pigeon.gif" alt=""></a>
+      <a href="https://www.linkedin.com/in/cm-jarvis/">LinkedIn </a>
+      <a href="mailto:colin.mc.jarvis@gmail.com">Mail <img class="messenger-pigeon" src="pigeon.gif" alt=""></a>
 
     </nav>
 
