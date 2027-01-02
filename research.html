@@ -19,16 +19,20 @@
     }
 
     body::before {
-      background: url("backgrounds/pipes.png") center / cover no-repeat;
+      /* The two 0.7s darken the photo. Higher is darker, up to 1 */
+      background:
+        linear-gradient(rgba(15, 25, 10, 0.7), rgba(15, 25, 10, 0.7)),
+        url("backgrounds/pipes.png") center / cover no-repeat;
     }
 
     main {
-      max-width: 800px;
+      max-width: 1900px;
       margin: 20px auto;
     }
 
     .title {
-      width: fit-content;
+      width: 340px;
+      max-width: 100%;
       margin-bottom: 30px;
       padding: 14px 20px;
       background-color: #c3673f;
@@ -39,11 +43,12 @@
 
     .title h1 {
       font-family: "Yuji Syuku", serif;
-      font-size: 36px;
+      font-size: 42px;
     }
 
     .title p {
-      font-size: 16px;
+      font-family: Georgia, serif;
+      font-size: 22px;
       font-style: italic;
     }
 
@@ -73,7 +78,7 @@
       border: 3px outset #b08d4a;
       border-bottom: none;
       border-radius: 10px 10px 0 0;
-      font-size: 18px;
+      font-size: 20px;
     }
 
     .tab::after {
@@ -104,6 +109,11 @@
       font-family: Georgia, serif;
       font-size: 16px;
       line-height: 1.5;
+    }
+
+    .question {
+      display: block;
+      margin-top: 6px;
     }
 
     .folder summary:hover .tab,
@@ -181,6 +191,49 @@
 
       .paper .wide {
         clear: both;
+        max-width: 800px;
+      }
+    }
+
+    /* Note at the end of the page */
+    .note {
+      width: fit-content;
+      margin-top: 24px;
+      padding: 12px 18px;
+      background-color: #F2F0DF;
+      border: 3px outset #D9D9D9;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      font-family: Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .note a {
+      color: #942d00;
+    }
+
+    /* Lines the folders up with the Home button */
+    @media (min-width: 1000px) {
+      main {
+        padding: 0 20px;
+      }
+    }
+
+    /* Wide screens: notes on the left, big picture on the right */
+    @media (min-width: 1300px) {
+      .paper:has(.wide) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .paper:has(.wide)::after {
+        display: none;
+      }
+
+      .paper .wide {
+        max-width: none;
+        margin: 0;
       }
     }
   </style>
@@ -201,9 +254,10 @@
     <details class="folder left">
       <summary>
         <span class="tab">Oak Growth</span>
-        <span class="front">Graduate Research Assistant, Oak Restoration Project with Midpen<br><i>Sep 2026 - Present</i></span>
+        <span class="front">Graduate Research Assistant, Oak Restoration Project with Midpen<br><i>Sep 2026 - Present</i><span class="question">Can removing encroaching conifers help oaks grow?</span></span>
       </summary>
       <div class="paper">
+        <div class="notes">
         <figure class="side">
           <img src="research-photos/tree-tag.jpg" alt="TreeTag sensor mounted on a mossy tree trunk" width="321" height="410">
           <figcaption>TreeTag dendrometer (Credit: Sophie Christel)</figcaption>
@@ -215,9 +269,10 @@
           <li>I lead the statistical analysis, identifying the drivers of evergreen oak growth</li>
           <li>58 TreeTag dendrometers, collecting data every 5 minutes</li>
           <li>Removal is scheduled to begin in 2027, so this is the pre-treatment baseline</li>
-          <li>Pooled across both years, each step of increasing light exposure added about 352 µm of growth (95% CI: 97-608 µm, p = 0.008)</li>
-          <li>No detectable effect of slope</li>
+          <li>Across 2025 and 2026, each step up in light exposure (low, moderate or high, estimated from the direction the slope faces) was associated with about 352 µm more growth from June 15 to September 6 (95% CI: 97-608 µm, p = 0.008)</li>
+          <li>No detectable effect of slope steepness, our proxy for water availability</li>
         </ul>
+        </div>
         <figure class="wide">
           <img src="research-photos/agu-talk.jpg" alt="Colin Jarvis at a podium beside a slide comparing 2025 and 2026 oak growth" width="1400" height="785">
           <figcaption>AGU Annual Meeting 2026: "Monitoring Evergreen Oak Growth Response to Removal of Encroaching Tree Species Using Tree-Mounted Sensors in Santa Cruz Mountains, CA"</figcaption>
@@ -228,34 +283,36 @@
     <details class="folder middle">
       <summary>
         <span class="tab">Sudden Oak Death</span>
-        <span class="front">Master's Project, in partnership with Midpen<br><i>Jan 2026 - Present</i></span>
+        <span class="front">Master's Project, in partnership with Midpen<br><i>Jan 2026 - Present</i><span class="question">Which oak woodlands are most at risk?</span></span>
       </summary>
       <div class="paper">
+        <div class="notes">
         <figure class="side">
           <img src="research-photos/oak-canker.jpg" alt="Mossy oak trunk with bark cut away to show a deep red canker" width="512" height="768">
           <figcaption>Sudden oak death canker on a coast live oak, China Camp State Park (Credit: <a href="https://www.forestryimages.org/browse/image/1427057">Joseph OBrien, USDA Forest Service, Bugwood.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0</a>)</figcaption>
         </figure>
         <p>This project is in partnership with the Midpeninsula Regional Open Space District, supporting land managers in their efforts to curb sudden oak death (SOD) across their lands.</p>
-        <p>SOD is caused by the plant pathogen <i>Phytophthora ramorum</i>, which was introduced to the west coast in the mid-to-late 1990s. Spores spread from trees like bay laurel and tanoak to nearby oaks, which often die after infection.</p>
+        <p>SOD is caused by the plant pathogen <i>Phytophthora ramorum</i>, which was introduced to the west coast in the mid-to-late 1990s. Spores spread from trees like bay laurel and tanoak to nearby red oaks, like coast live oak, which often die after infection.</p>
         <p><b>Which oak woodlands on the Peninsula are most at risk from sudden oak death?</b></p>
         <ul>
           <li>I built a risk index in ArcGIS Pro that combines where the spores come from, where the oaks are, and how often spring weather is right for it to spread</li>
           <li>Uses county fine-scale vegetation maps and 30 years of PRISM climate data</li>
-          <li>As of now, the central-southern Midpen preserves are at relatively higher risk of losing their oaks</li>
-          <li>More to come!</li>
+          <li>Preliminary results: the central-southern Midpen preserves are at relatively higher risk, though limited SOD Blitz sampling at Sierra Azul has found no infections so far</li>
+          <li>Analysis ongoing: testing the index against SOD Blitz infection data</li>
         </ul>
+        <p><a href="https://arcg.is/19LCa08">See the full StoryMap</a></p>
+        </div>
         <figure class="wide">
           <img src="research-photos/sod-risk-map.jpg" alt="Map of sudden oak death risk to oaks on the Peninsula, with Midpen preserves outlined. The central and southern preserves have the most high-risk oak." width="906" height="776">
           <figcaption>Risk to oaks on Midpen preserves (black outlines). Red: top 10% of risk. Orange: 10-25%. Yellow: rest of oak.</figcaption>
         </figure>
-        <p><a href="https://arcg.is/19LCa08">See the full StoryMap</a></p>
       </div>
     </details>
 
     <details class="folder right">
       <summary>
         <span class="tab">Coyotes and Mercury</span>
-        <span class="front">Graduate Research Assistant, Mercury Lab<br><i>Jan 2026 - Jun 2026</i></span>
+        <span class="front">Graduate Research Assistant, Mercury Lab<br><i>Jan 2026 - Jun 2026</i><span class="question">How much mercury are urban coyotes exposed to?</span></span>
       </summary>
       <div class="paper">
         <ul>
@@ -263,6 +320,8 @@
         </ul>
       </div>
     </details>
+
+    <p class="note">Want to know more? See my <a href="resume.pdf">resume</a> or <a href="mailto:colin.mc.jarvis@gmail.com">send me an email</a>.</p>
 
   </main>
 
