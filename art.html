@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oak Ink Prints | Colin Jarvis</title>
+  <meta name="description" content="Linocut prints by Colin Jarvis, made with homemade oak gall and acorn inks.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Styles for this page only. Shared styles are in style.css -->
+  <style>
+    body {
+      padding: 10px;
+      font-family: "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    body::before {
+      background: url("backgrounds/oak-leaves.jpg") center / cover no-repeat;
+    }
+
+    /* Cream paper with the patterned border */
+    .art-box {
+      margin: 10px auto;
+      padding: 8px 2px;
+      background-color: #F1E9D2;
+      border: solid transparent;
+      border-width: 33px 33px 32px 32px;
+      border-image: url("prints/frame.png") 33 33 32 32 round;
+      border-radius: 2px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+      image-rendering: pixelated; /* keeps the border crisp */
+    }
+
+    .art-box h1 {
+      margin-bottom: 10px;
+      font-size: clamp(28px, 8vw, 36px);
+    }
+
+    figure {
+      margin: 20px auto 32px;
+      text-align: center;
+    }
+
+    /* The brown picture frame */
+    figure img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-height: 400px;
+      margin: 0 auto;
+      border: 10px solid #5C4633;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      image-rendering: auto;
+    }
+
+    figure a {
+      display: inline-block;
+    }
+
+    figure a:focus-visible {
+      outline: 3px solid #942d00;
+      outline-offset: 3px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    figcaption b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    figcaption p {
+      margin-bottom: 8px;
+    }
+
+    figcaption i {
+      font-style: normal; /* species names stand out from the slanted text */
+    }
+
+    @media (min-width: 1000px) {
+      body {
+        padding: 0;
+      }
+
+      .art-box {
+        width: 80%;
+        margin: 20px auto;
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="home" href="index.html">← Home</a>
+
+  <main class="art-box">
+    <h1>Oak Ink Prints</h1>
+
+    <!-- To add a print, copy a whole <figure>. Clicking a print opens it larger -->
+    <figure>
+      <a href="prints/blue-oak-at-dusk.jpg">
+        <img src="prints/blue-oak-at-dusk.jpg" alt="Linocut of a bare blue oak on a hillside under a crescent moon, in brown oak gall ink" width="947" height="1400">
+      </a>
+      <figcaption>
+        <b>Blue Oak at Dusk - 6" x 9" Linocut</b>
+        <p>Oak Gall Ink (California Gall Wasp on <i>Quercus garryana</i>)</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <a href="prints/snock-wolf.jpg">
+        <img src="prints/snock-wolf.jpg" alt="Linocut of a cartoon wolf in a heart sweater, holding a cup and looking up at the moon and stars, in brown acorn ink" width="1184" height="1400">
+      </a>
+      <figcaption>
+        <b>Snock Wolf - 4" x 6" Linocut</b>
+        <p>Rest in Peace to the Legend of Freak Folk <strong>Michael Hurley</strong></p>
+        <p>Oak Acorn Ink (<i>Quercus kelloggii</i> in Plumas NF)</p>
+      </figcaption>
+    </figure>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes | Colin Jarvis</title>
+  <meta name="description" content="Birds, plants, and animals photographed and identified in the field by Colin Jarvis.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Styles for this page only. Shared styles are in style.css -->
+  <style>
+    body {
+      padding: 10px;
+      color: white;
+      font-size: 18px;
+    }
+
+    body::before {
+      background: url("backgrounds/grandmother-tree.png") center / cover no-repeat;
+    }
+
+    /* ---------- Dark boxes at the top ---------- */
+
+    .title,
+    .box,
+    .photos {
+      margin: 12px auto;
+      padding: 10px;
+      background-color: #001414E6;
+      border: 3px outset #000000;
+      border-radius: 2px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .title {
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .title h1 {
+      font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .title p {
+      margin-top: 14px;
+      font-size: 16px;
+    }
+
+    .box {
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .box p,
+    .box li {
+      margin-bottom: 10px;
+    }
+
+    .box h2 {
+      margin-bottom: 14px;
+      font-size: 18px;
+      text-decoration: underline;
+    }
+
+    .box ul {
+      list-style: none;
+    }
+
+    .box li::before {
+      content: "- ";
+    }
+
+    .box .gap {
+      margin-top: 40px;
+    }
+
+    .hover-tip {
+      display: none; /* only shown to people using a mouse, below */
+    }
+
+    /* ---------- Photos ---------- */
+
+    .photos {
+      display: grid;
+      gap: 10px;
+      align-items: start;
+      background-color: #002e2eE6;
+    }
+
+    .photos h2 {
+      grid-column: 1 / -1;
+      font-size: 20px;
+      font-weight: normal;
+      text-align: center;
+    }
+
+    /* Each photo looks like a polaroid */
+    figure {
+      padding: 5px 5px 12px;
+      color: black;
+      background-color: #f8f8f3;
+      border-radius: 2px;
+      box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 5px outset #fff;
+    }
+
+    figure p {
+      padding: 6px 4px;
+      background-color: #edbb99D9;
+      font-size: 16px;
+    }
+
+    figure b {
+      display: block;
+      font-size: 18px;
+    }
+
+    .species b {
+      font-family: "Times New Roman", serif;
+      font-size: 20px;
+    }
+
+    .species a {
+      color: blue;
+    }
+
+    /* Small extra line for an uncertain ID */
+    .id-note {
+      display: block;
+      margin-top: 2px;
+      font: italic 15px "Times New Roman", serif;
+    }
+
+    .place b {
+      font-style: italic;
+    }
+
+    .to-top {
+      display: block;
+      color: white;
+      font-style: italic;
+    }
+
+    /* ---------- Wider screens: two columns ---------- */
+
+    @media (min-width: 700px) {
+      .title {
+        width: 75%;
+        padding: 40px 20px;
+      }
+
+      .box {
+        width: 65%;
+      }
+
+      .photos {
+        grid-template-columns: 1fr 1fr;
+        width: 70%;
+      }
+
+      .side-by-side {
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 20px;
+        width: 65%;
+        margin: 0 auto;
+      }
+
+      .side-by-side .box {
+        width: auto;
+        margin: 0;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      body {
+        padding: 0;
+      }
+    }
+
+    /* With a mouse: the captions appear over the photo when you point at it.
+       On touch screens they stay below the photo, since there is no hover. */
+    @media (min-width: 700px) and (hover: hover) {
+      .hover-tip {
+        display: block;
+      }
+
+      figure {
+        display: grid;
+        padding-bottom: 35px;
+      }
+
+      figure img,
+      figure p {
+        grid-area: 1 / 1;
+      }
+
+      figcaption {
+        display: contents;
+      }
+
+      figure p {
+        margin: 5px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      figure .species {
+        align-self: start;
+      }
+
+      figure .place {
+        align-self: end;
+      }
+
+      figure:hover p,
+      figure:focus-within p {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <a class="home" href="index.html">← Home</a>
+
+  <header class="title">
+    <h1>Field Notes</h1>
+    <p>Digi-Scrapbook of the Flora and Fauna!</p>
+    <p>A non-exhaustive library of the birds, plants, and animals I have seen in 2025 and 2026 (•˕ •マ.ᐟ</p>
+  </header>
+
+  <main>
+
+    <div class="box">
+      <p class="hover-tip">Hover over a photo for more info!</p>
+      <p>... &lt;・ )))&gt;&lt;&lt;</p>
+    </div>
+
+    <div class="side-by-side">
+      <section class="box">
+        <h2>Tools:</h2>
+        <ul>
+          <li>Lumix ZS70 Pocket Digicam</li>
+          <li>iNaturalist</li>
+          <li>Merlin Bird ID</li>
+          <li>Eyeballs</li>
+          <li>Earballs</li>
+        </ul>
+      </section>
+
+      <div class="box">
+        <p class="gap">New photos are added to the top of the page ...</p>
+        <p>.. though a few may be out of order because I am proud of them ;..;</p>
+      </div>
+    </div>
+
+    <section class="photos">
+      <h2>Photos</h2>
+
+      <!-- To add a photo, copy a whole <figure> and paste it here at the top.
+           Shrink the photo to about 1000 pixels wide first. -->
+      <figure>
+        <img src="photos/annas-hummingbird.jpg" alt="Anna's Hummingbird on a branch, pink plumage on display" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Anna's Hummingbird</b> <a href="https://www.inaturalist.org/taxa/6317-Calypte-anna">(<i>Calypte anna</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 2/24/26, 3 pm, Partly sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/meadowhawk.jpg" alt="Red dragonfly on a leaf" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Cardinal Meadowhawk</b> <a href="https://www.inaturalist.org/taxa/51555-Sympetrum-illotum">(<i>Sympetrum illotum</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/18/26, 2 pm, Sunny and hot day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/canyon-wren.jpg" alt="Canyon Wren in the rocks" width="1000" height="1333" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Canyon Wren</b> <a href="https://www.inaturalist.org/taxa/7464-Catherpes-mexicanus">(<i>Catherpes mexicanus</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 7/17/26, 9 am, Warm, sunny and rainy day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/lewis-woodpecker.jpg" alt="Lewis's Woodpecker on a snag" width="1000" height="1333" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Lewis's Woodpecker</b> <a href="https://www.inaturalist.org/taxa/18160-Melanerpes-lewis">(<i>Melanerpes lewis</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 6/18/26, 11 am, Warm, sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/american-mink.jpg" alt="American Mink on the rocks at the edge of the river" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>American Mink</b> <a href="https://www.inaturalist.org/taxa/1264432-Neogale-vison">(<i>Neogale vison</i>)</a></p>
+          <p class="place"><b>Smith River, California</b> 10/11/26, 4 pm, Calm, cool, and sunny afternoon</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/sulfur-buckwheat.jpg" alt="Sulfur Buckwheat with red and yellow flower clusters" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Sulfur Buckwheat</b> <a href="https://www.inaturalist.org/taxa/77040-Eriogonum-umbellatum">(<i>Eriogonum umbellatum</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 8/3/26, 1 pm, Hot and hazy day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/common-poorwill-chicks.jpg" alt="Two fluffy Common Poorwill chicks on bare ground" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Common Poorwill</b> <a href="https://www.inaturalist.org/taxa/19609-Phalaenoptilus-nuttallii">(<i>Phalaenoptilus nuttallii</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 6/13/26, 7 am, Beautiful sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/snowberry-checkerspot.jpg" alt="Checkerspot butterfly on a piece of splintered wood" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Snowberry Checkerspot</b> <a href="https://www.inaturalist.org/taxa/81731-Euphydryas-colon">(<i>Euphydryas colon</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 6/12/26, 2 pm, Sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/red-tailed-hawk-burned-snag.jpg" alt="Red-tailed Hawk on top of a burned snag, with hazy hills behind" width="1000" height="1333" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Red-tailed Hawk</b> <a href="https://www.inaturalist.org/taxa/5212-Buteo-jamaicensis">(<i>Buteo jamaicensis</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 8/3/26, 11 am, Hot and hazy day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/tree-swallow.jpg" alt="Tree Swallow in a tree" width="1000" height="1334" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Tree Swallow</b> <a href="https://www.inaturalist.org/taxa/11935-Tachycineta-bicolor">(<i>Tachycineta bicolor</i>)</a></p>
+          <p class="place"><b>Feather River, California</b> 3/17/26, 9 am, Cold and sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/ruffed-grouse.jpg" alt="Ruffed Grouse on a log" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Ruffed Grouse</b> <a href="https://www.inaturalist.org/taxa/890-Bonasa-umbellus">(<i>Bonasa umbellus</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 6/19/26, 10 am, Warm, sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/calliope-hummingbird.jpg" alt="Calliope feeding" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Calliope Hummingbird</b> <a href="https://www.inaturalist.org/taxa/199914-Selasphorus-calliope">(<i>Selasphorus calliope</i>)</a></p>
+          <p class="place"><b>Council, Idaho</b> 6/21/26, 6 pm, Warm, sunny evening</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/subevergreen-oak-acorn.jpg" alt="Green acorn on a spiny-leaved oak" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Subevergreen Oak Complex</b> <a href="https://www.inaturalist.org/taxa/1663718-Quercus-agrifolia">(Complex <i>Quercus agrifolia</i>)</a> <span class="id-note">Coast live oak, possibly introgressed with another live oak</span></p>
+          <p class="place"><b>Ano Nuevo State Park, California</b> 10/29/26, 3 pm, Warm, sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/tanoak-acorn.jpg" alt="Tanoak acorn with a bristly cap, held between two fingers" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Tanoak</b> <a href="https://www.inaturalist.org/taxa/69823-Notholithocarpus-densiflorus">(<i>Notholithocarpus densiflorus</i>)</a></p>
+          <p class="place"><b>Smith River, California</b> 10/12/26, 11 am, Cold and sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/columbian-black-tailed-deer.jpg" alt="Two Columbian Black-tailed Deer sharing a mushroom beside a mossy tree" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Columbian Black-tailed Deer</b> <a href="https://www.inaturalist.org/taxa/42221-Odocoileus-hemionus-columbianus">(<i>Odocoileus hemionus columbianus</i>)</a></p>
+          <p class="place"><b>Harris Beach State Park, Oregon</b> 10/12/26, 10 am, Beautiful sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/osprey.jpg" alt="Osprey on a lichen-covered snag below a rocky cliff" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Osprey</b> <a href="https://www.inaturalist.org/taxa/116999-Pandion-haliaetus">(<i>Pandion haliaetus</i>)</a></p>
+          <p class="place"><b>Wenatchee River, Washington</b> 6/26/26, 9 am, Partly sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/striped-skunk.jpg" alt="Striped Skunk digging in the grass" width="1000" height="749" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Striped Skunk</b> <a href="https://www.inaturalist.org/taxa/41880-Mephitis-mephitis">(<i>Mephitis mephitis</i>)</a></p>
+          <p class="place"><b>Payette NF, Idaho</b> 6/13/26, 7 am, Beautiful sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/whiptail.jpg" alt="Whiptail lizard sleeping" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Western Whiptail</b> <a href="https://www.inaturalist.org/taxa/38671-Aspidoscelis-tigris">(<i>Aspidoscelis tigris</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/18/26, 2 pm, Sunny and hot day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/acorn-woodpecker.jpg" alt="Acorn Woodpecker on a post" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Acorn Woodpecker</b> <a href="https://www.inaturalist.org/taxa/18209-Melanerpes-formicivorus">(<i>Melanerpes formicivorus</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/18/26, 3 pm, Sunny and hot day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/w-bluebird.jpg" alt="Bluebird on a branch" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Western Bluebird</b> <a href="https://www.inaturalist.org/taxa/12937-Sialia-mexicana">(<i>Sialia mexicana</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/18/26, 2 pm, Sunny and hot day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/newt.jpg" alt="Newt in a creek" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>California Newt</b> <a href="https://www.inaturalist.org/taxa/27818-Taricha-torosa">(<i>Taricha torosa</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/18/26, 4 pm, Sunny and hot day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/acorn-woodpecker-fly.jpg" alt="Woodpecker landing" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Acorn Woodpecker</b> <a href="https://www.inaturalist.org/taxa/18209-Melanerpes-formicivorus">(<i>Melanerpes formicivorus</i>)</a></p>
+          <p class="place"><b>Ventana Wilderness, California</b> 4/17/26, 9 am, Sunny and warm morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/allens-hummingbird.jpg" alt="Allen's Hummingbird" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Allen's Hummingbird</b> <a href="https://www.inaturalist.org/taxa/6359-Selasphorus-sasin">(<i>Selasphorus sasin</i>)</a></p>
+          <p class="place"><b>San Diego, California</b> 3/23/26, 2 pm, Sunny and warm day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/ca-thrasher.jpg" alt="California Thrasher on post" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>California Thrasher</b> <a href="https://www.inaturalist.org/taxa/14906-Toxostoma-redivivum">(<i>Toxostoma redivivum</i>)</a></p>
+          <p class="place"><b>San Diego, California</b> 3/23/26, 10 am, Sunny and warm day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/belted-kingfisher.jpg" alt="Belted Kingfisher in tree" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Belted Kingfisher</b> <a href="https://www.inaturalist.org/taxa/2548-Megaceryle-alcyon">(<i>Megaceryle alcyon</i>)</a></p>
+          <p class="place"><b>Feather River, California</b> 3/17/26, 8 am, Cold and sunny morning</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/banana-slug.jpg" alt="Banana slug on the path after a rain" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Some species of Banana Slug</b> <a href="https://www.inaturalist.org/taxa/47777-Ariolimax">(Genus <i>Ariolimax</i>)</a></p>
+          <p class="place"><b>Presidio, California</b> 2/10/26, 2 pm, Rainy, stormy day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/great-blue-heron.jpg" alt="Great Blue Heron walking in a grassy field" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Great Blue Heron</b> <a href="https://www.inaturalist.org/taxa/4956-Ardea-herodias">(<i>Ardea herodias</i>)</a></p>
+          <p class="place"><b>Princeton Jetty, California</b> 2/9/26, 2 pm, Overcast day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/poppy.jpg" alt="Flowering poppy" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>California Poppy</b> <a href="https://www.inaturalist.org/taxa/48225-Eschscholzia-californica">(<i>Eschscholzia californica</i>)</a></p>
+          <p class="place"><b>New Almaden, California</b> 2/7/26, 2 pm, Beautiful sunny and warm day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/kestrel-lunch.jpg" alt="Kestrel eating lizard on branch and scrub jay investigating" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>American Kestrel - eating lizard - Scrub Jay investigating</b> (mult. spp.)</p>
+          <p class="place"><b>San Francisco, California</b> 2/5/26, 3 pm, Beautiful sunny and warm day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/greater-periwinkle.jpg" alt="Flowering Greater Periwinkle" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Greater Periwinkle</b> <a href="https://www.inaturalist.org/taxa/53326-Vinca-major">(<i>Vinca major</i>)</a></p>
+          <p class="place"><b>New Almaden, California</b> 2/7/26, 2 pm, Beautiful sunny and warm day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/white-crowned-sparrow.jpg" alt="Singing white crowned sparrow being cute" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>White-crowned Sparrow</b> <a href="https://www.inaturalist.org/taxa/9176-Zonotrichia-leucophrys">(<i>Zonotrichia leucophrys</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 2/5/26, 11 am, Beautiful sunny and warm day (they all seem to be these days)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/western-fence-lizard.jpg" alt="Western fence lizard looking back at me in fear from a sunning spot" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Western Fence Lizard</b> <a href="https://www.inaturalist.org/taxa/36204-Sceloporus-occidentalis">(<i>Sceloporus occidentalis</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 2/5/26, 11 am, Beautiful sunny and warm day (they all seem to be these days)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/lesser-goldfinch.jpg" alt="Lesser Goldfinch in a tree" width="1000" height="749" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Lesser Goldfinch</b> <a href="https://www.inaturalist.org/taxa/145308-Spinus-psaltria">(<i>Spinus psaltria</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 2/1/26, 4 pm, Beautiful sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/says-phoebe.jpg" alt="Say's Phoebe on a wire" width="1000" height="749" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Say's Phoebe</b> <a href="https://www.inaturalist.org/taxa/17009-Sayornis-saya">(<i>Sayornis saya</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 2/1/26, 5 pm, Beautiful sunset</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/western-gull.jpg" alt="Western Gull with SF skyline behind" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Western Gull</b> <a href="https://www.inaturalist.org/guide_taxa/259020">(<i>Larus occidentalis</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 1/29/26, 11 am, Beautiful sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/bald-eagle.jpg" alt="Bald Eagle on branch" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Bald Eagle</b> <a href="https://www.inaturalist.org/taxa/5305-Haliaeetus-leucocephalus">(<i>Haliaeetus leucocephalus</i>)</a></p>
+          <p class="place"><b>Klickitat River, Lyle, Washington</b> 1/7/26, 12 pm, Sun Rain and Cold (~40)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/great-horned-owl.jpg" alt="Great horned owl at dusk on branch" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Great Horned Owl</b> <a href="https://www.inaturalist.org/taxa/20044-Bubo-virginianus">(<i>Bubo virginianus</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 1/13/26, 5 pm (dusk), Gorgeous day and sunset</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/scrub-jay.jpg" alt="California Scrub-jay on branch" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>California Scrub-Jay</b> <a href="https://www.inaturalist.org/taxa/506118-Aphelocoma-californica">(<i>Aphelocoma californica</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 1/15/26, 4 pm, Beautiful and sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/bushtit.jpg" alt="Bushtit on branch" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Bushtit</b> <a href="https://www.inaturalist.org/guide_taxa/2129690">(<i>Psaltriparus minimus</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 1/9/26, 1 pm, Beautiful and sunny day</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/hairy-woodpecker.jpg" alt="Hairy Woodpecker on a tree" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Hairy Woodpecker</b> <a href="https://www.inaturalist.org/guide_taxa/507447">(<i>Picoides villosus</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 1/13/26, 5 pm (dusk), Gorgeous day and sunset</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/downy-woodpecker.jpg" alt="Downy Woodpecker up close looking for bug" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Downy Woodpecker</b> <a href="https://www.inaturalist.org/taxa/792988-Dryobates-pubescens">(<i>Dryobates pubescens</i>)</a></p>
+          <p class="place"><b>White Salmon, Washington</b> 1/7/26, 11 am, Cold (~40) and rainy</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/blue-oak.jpg" alt="Blue Oak in green field" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Blue Oak</b> <a href="https://www.inaturalist.org/taxa/49009-Quercus-douglasii">(<i>Quercus douglasii</i>)</a></p>
+          <p class="place"><b>South of Paso Robles, California</b> 12/18/25, 5 pm (dusk), Stopped during my drive for the beautiful dusk colors</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/oregon-oak.jpg" alt="Oregon Oak on ridge that burned last year" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Oregon White Oak</b> <a href="https://www.inaturalist.org/taxa/68632-Quercus-garryana">(<i>Quercus garryana</i>)</a></p>
+          <p class="place"><b>Catherine Creek, White Salmon, Washington</b> 1/7/26, 2 pm, Cold (~40) and pouring rain</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/ponderosa-pine.jpg" alt="Burnt Ponderosa Pine that fell after rain" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Western Ponderosa Pine (post-fire)</b> <a href="https://www.inaturalist.org/taxa/48461-Pinus-ponderosa">(<i>Pinus ponderosa</i>)</a></p>
+          <p class="place"><b>Catherine Creek, White Salmon, Washington</b> 1/7/26, 2 pm, Cold (~40) and pouring rain</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/pixie-cup-lichen.jpg" alt="Pixie cup lichen and moss on rock" width="1000" height="720" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Pixie Cup Lichen spp.</b> <a href="https://www.inaturalist.org/taxa/49490-Cladonia">(Genus <i>Cladonia</i>)</a></p>
+          <p class="place"><b>White Salmon, Washington</b> 1/5/26, 4 pm, Cold (~45) and partly sunny</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/common-snowberry.jpg" alt="Common Snowberry, black background" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Common Snowberry</b> <a href="https://www.inaturalist.org/taxa/48523-Symphoricarpos-albus">(<i>Symphoricarpos albus</i>)</a></p>
+          <p class="place"><b>White Salmon, Washington</b> 1/5/26, 4:30 pm, Cold (~45) and partly sunny</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/cedar-waxwing-zoom.jpg" alt="Cedar waxwing in tree" width="1000" height="707" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Cedar Waxwing</b> <a href="https://www.inaturalist.org/taxa/7428-Bombycilla-cedrorum">(<i>Bombycilla cedrorum</i>)</a></p>
+          <p class="place"><b>Bingen, Washington</b> 1/4/26, 2 pm, Cold (~40) and sunny</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/kestrel.jpg" alt="Kestrel on wire" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>American Kestrel</b> <a href="https://www.inaturalist.org/taxa/4665-Falco-sparverius">(<i>Falco sparverius</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 12/4/25, 4 pm, Sunny and warm</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/hooded-merganser.jpg" alt="Male Hooded Merganser" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Hooded Merganser (male)</b> <a href="https://www.inaturalist.org/taxa/7109-Lophodytes-cucullatus">(<i>Lophodytes cucullatus</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 12/3/25, 4 pm, Sunny and warm</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/hooded-merganser-female.jpg" alt="Female Hooded Merganser" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Hooded Merganser (female)</b> <a href="https://www.inaturalist.org/taxa/7109-Lophodytes-cucullatus">(<i>Lophodytes cucullatus</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 12/3/25, 4 pm, Sunny and warm</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/red-tailed-hawks.jpg" alt="Two Red Tailed Hawks in a Monterey Cypress" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Red-tailed Hawk</b> <a href="https://www.inaturalist.org/taxa/5212-Buteo-jamaicensis">(<i>Buteo jamaicensis</i>)</a></p>
+          <p class="place"><b>San Francisco, California</b> 12/8/25, 4 pm, Sunny and warm</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/black-turnstone.jpg" alt="Black Turnstone on reef" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Black Turnstone</b> <a href="https://www.inaturalist.org/taxa/3941-Arenaria-melanocephala">(<i>Arenaria melanocephala</i>)</a></p>
+          <p class="place"><b>La Jolla, California</b> 12/28/25, 4 pm, Sunny (~65)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/hudsonian-whimbrel.jpg" alt="Hudsonian Whimbrel on beach" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Hudsonian Whimbrel</b> <a href="https://www.inaturalist.org/taxa/1188213-Numenius-hudsonicus">(<i>Numenius hudsonicus</i>)</a></p>
+          <p class="place"><b>La Jolla, California</b> 12/25/25, 2 pm, Sunny (~60)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/willet.jpg" alt="Willet on beach" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Willet</b> <a href="https://www.inaturalist.org/taxa/144491-Tringa-semipalmata">(<i>Tringa semipalmata</i>)</a></p>
+          <p class="place"><b>La Jolla, California</b> 12/25/25, 2 pm, Sunny (~60)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/white-eye.jpg" alt="Swinhoe's White-eye on branch" width="1000" height="686" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Swinhoe's White-eye</b> <a href="https://www.inaturalist.org/taxa/980257-Zosterops-simplex">(<i>Zosterops simplex</i>)</a></p>
+          <p class="place"><b>La Jolla, California</b> 12/28/25, 2 pm, Sunny (~60)</p>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="photos/ring-billed-gull.jpg" alt="Gull on beach" width="1000" height="750" loading="lazy">
+        <figcaption>
+          <p class="species"><b>Ring-billed Gull</b> <a href="https://www.inaturalist.org/taxa/4364-Larus-delawarensis">(<i>Larus delawarensis</i>)</a></p>
+          <p class="place"><b>La Jolla, California</b> 12/25/25, 2 pm, Sunny (~60)</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="box">
+      <a class="to-top" href="#top">... back to top</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

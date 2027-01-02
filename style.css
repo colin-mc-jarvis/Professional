@@ -312,3 +312,36 @@ body::before {
     margin-right: 30px;
   }
 }
+
+/* ---------- Home button (every page except the homepage) ---------- */
+
+.home {
+  display: block;
+  width: fit-content;
+  padding: 8px 14px;
+  color: black;
+  background-color: #F2F0DF;
+  border: 3px outset #942d00;
+  border-radius: 8px;
+  font-family: "VGA", monospace;
+  font-size: 18px;
+  font-style: normal;
+  text-decoration: none;
+}
+
+.home:hover,
+.home:focus-visible {
+  color: white;
+  background-color: #8E9E82;
+}
+
+.home:focus-visible {
+  outline: 3px solid #942d00;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1000px) {
+  .home {
+    margin: 20px 0 0 20px;
+  }
+}

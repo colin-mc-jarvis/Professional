@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historic Oaks | Colin Jarvis</title>
+  <meta name="description" content="An interactive map of historic oaks of the United States, by Colin Jarvis.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Styles for this page only. Shared styles are in style.css -->
+  <style>
+    body::before {
+      background: url("backgrounds/roly-poly.png") center / cover no-repeat;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh; /* allows for the address bar on phones */
+      min-height: 480px;
+      padding: 10px;
+    }
+
+    /* The dark wooden frame around the map */
+    .map-frame {
+      flex: 1;
+      width: 100%;
+      margin: 10px auto;
+      padding: 10px;
+      background-color: #35231D;
+      border: 3px outset #35231D;
+      border-radius: 5px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .full-map {
+      align-self: center;
+      padding: 8px 14px;
+      color: white;
+      background-color: #35231D;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    @media (min-width: 1000px) {
+      body {
+        padding: 0;
+      }
+
+      .map-frame {
+        width: 85%;
+        margin: 20px auto;
+        padding: 20px;
+      }
+
+      .full-map {
+        display: none; /* the map is already big enough here */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="home" href="index.html">← Home</a>
+
+  <main class="map-frame">
+    <iframe src="https://experience.arcgis.com/experience/6ca3dbfec56341ddaebd32ef277ac85c"
+            title="Historic Oaks of the United States, an interactive map"
+            allow="geolocation; fullscreen"></iframe>
+  </main>
+
+  <a class="full-map" href="https://experience.arcgis.com/experience/6ca3dbfec56341ddaebd32ef277ac85c">Open the full map</a>
+
+</body>
+</html>
