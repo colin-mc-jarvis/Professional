@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Colin Jarvis</title>
+  <meta name="description" content="Research by Colin Jarvis on evergreen oak growth, sudden oak death, and mercury in urban coyotes.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Styles for this page only. Shared styles are in style.css -->
+  <style>
+    html {
+      overflow-y: scroll; /* stops the page shifting when a folder opens */
+    }
+
+    body {
+      padding: 10px;
+    }
+
+    body::before {
+      background: url("backgrounds/pipes.png") center / cover no-repeat;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .title {
+      width: fit-content;
+      margin-bottom: 30px;
+      padding: 14px 20px;
+      background-color: #c3673f;
+      border: 3px outset #F2F0DF;
+      border-radius: 8px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .title h1 {
+      font-family: "Yuji Syuku", serif;
+      font-size: 36px;
+    }
+
+    .title p {
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    /* ---------- Folders ---------- */
+
+    .folder {
+      margin-bottom: 14px;
+    }
+
+    .folder summary {
+      display: block;
+      cursor: pointer;
+    }
+
+    .folder summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tab {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: fit-content;
+      margin-bottom: -3px; /* covers the folder's top border */
+      padding: 8px 16px;
+      background-color: #dfc07f;
+      border: 3px outset #b08d4a;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      font-size: 18px;
+    }
+
+    .tab::after {
+      content: " +";
+    }
+
+    .folder[open] .tab::after {
+      content: " -";
+    }
+
+    /* Where the tab sits */
+    .middle .tab {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .right .tab {
+      margin-left: auto;
+    }
+
+    .front {
+      display: block;
+      padding: 16px;
+      background-color: #dfc07f;
+      border: 3px outset #b08d4a;
+      border-radius: 4px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      font-family: Georgia, serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .folder summary:hover .tab,
+    .folder summary:hover .front {
+      background-color: #8E9E82;
+      color: white;
+    }
+
+    .folder summary:focus-visible {
+      outline: 3px solid #942d00;
+      outline-offset: 3px;
+    }
+
+    /* ---------- Paper inside the folder ---------- */
+
+    .paper {
+      margin: 0 12px;
+      padding: 20px;
+      background-color: #F2F0DF;
+      border: 3px outset #D9D9D9;
+      border-top: none;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      font-family: Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .paper::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .paper p {
+      margin-bottom: 12px;
+    }
+
+    .paper ul {
+      padding-left: 20px;
+    }
+
+    .paper li {
+      margin-bottom: 12px;
+    }
+
+    .paper a {
+      color: #942d00;
+    }
+
+    .paper figure {
+      margin: 10px auto 20px;
+    }
+
+    .paper img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 5px outset #fff;
+    }
+
+    .paper figcaption {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .paper .side {
+      width: 200px;
+    }
+
+    @media (min-width: 700px) {
+      .paper .side {
+        float: right;
+        margin: 0 0 20px 24px;
+      }
+
+      .paper .wide {
+        clear: both;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="home" href="./">← Home</a>
+
+  <main>
+
+    <header class="title">
+      <h1>Research</h1>
+      <p>Click on a folder to open it!</p>
+    </header>
+
+    <!-- To add a folder, copy a whole <details>.
+         Use left, middle, or right to move its tab. -->
+    <details class="folder left">
+      <summary>
+        <span class="tab">Oak Growth</span>
+        <span class="front">Graduate Research Assistant, Oak Restoration Project with Midpen<br><i>Sep 2026 - Present</i></span>
+      </summary>
+      <div class="paper">
+        <figure class="side">
+          <img src="research-photos/tree-tag.jpg" alt="TreeTag sensor mounted on a mossy tree trunk" width="321" height="410">
+          <figcaption>TreeTag dendrometer (Credit: Sophie Christel)</figcaption>
+        </figure>
+        <p>This project is part of a broader multi-year restoration effort on the Long Ridge Open Space Preserve to support evergreen oak woodlands through the removal of encroaching conifers.</p>
+        <p>Conifers encroach in the absence of fire and threaten oak resilience through overtopping, decreasing light and water availability.</p>
+        <p><b>Can removing encroaching conifers improve growth, and thereby resilience, of evergreen oaks?</b></p>
+        <ul>
+          <li>I lead the statistical analysis, identifying the drivers of evergreen oak growth</li>
+          <li>58 TreeTag dendrometers, collecting data every 5 minutes</li>
+          <li>Removal is scheduled to begin in 2027, so this is the pre-treatment baseline</li>
+          <li>Pooled across both years, each step of increasing light exposure added about 352 µm of growth (95% CI: 97-608 µm, p = 0.008)</li>
+          <li>No detectable effect of slope</li>
+        </ul>
+        <figure class="wide">
+          <img src="research-photos/agu-talk.jpg" alt="Colin Jarvis at a podium beside a slide comparing 2025 and 2026 oak growth" width="1400" height="785">
+          <figcaption>AGU Annual Meeting 2026: "Monitoring Evergreen Oak Growth Response to Removal of Encroaching Tree Species Using Tree-Mounted Sensors in Santa Cruz Mountains, CA"</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="folder middle">
+      <summary>
+        <span class="tab">Sudden Oak Death</span>
+        <span class="front">Master's Project, in partnership with Midpen<br><i>Jan 2026 - Present</i></span>
+      </summary>
+      <div class="paper">
+        <figure class="side">
+          <img src="research-photos/oak-canker.jpg" alt="Mossy oak trunk with bark cut away to show a deep red canker" width="512" height="768">
+          <figcaption>Sudden oak death canker on a coast live oak, China Camp State Park (Credit: <a href="https://www.forestryimages.org/browse/image/1427057">Joseph OBrien, USDA Forest Service, Bugwood.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0</a>)</figcaption>
+        </figure>
+        <p>This project is in partnership with the Midpeninsula Regional Open Space District, supporting land managers in their efforts to curb sudden oak death (SOD) across their lands.</p>
+        <p>SOD is caused by the plant pathogen <i>Phytophthora ramorum</i>, which was introduced to the west coast in the mid-to-late 1990s. Spores spread from trees like bay laurel and tanoak to nearby oaks, which often die after infection.</p>
+        <p><b>Which oak woodlands on the Peninsula are most at risk from sudden oak death?</b></p>
+        <ul>
+          <li>I built a risk index in ArcGIS Pro that combines where the spores come from, where the oaks are, and how often spring weather is right for it to spread</li>
+          <li>Uses county fine-scale vegetation maps and 30 years of PRISM climate data</li>
+          <li>As of now, the central-southern Midpen preserves are at relatively higher risk of losing their oaks</li>
+          <li>More to come!</li>
+        </ul>
+        <figure class="wide">
+          <img src="research-photos/sod-risk-map.jpg" alt="Map of sudden oak death risk to oaks on the Peninsula, with Midpen preserves outlined. The central and southern preserves have the most high-risk oak." width="906" height="776">
+          <figcaption>Risk to oaks on Midpen preserves (black outlines). Red: top 10% of risk. Orange: 10-25%. Yellow: rest of oak.</figcaption>
+        </figure>
+        <p><a href="https://arcg.is/19LCa08">See the full StoryMap</a></p>
+      </div>
+    </details>
+
+    <details class="folder right">
+      <summary>
+        <span class="tab">Coyotes and Mercury</span>
+        <span class="front">Graduate Research Assistant, Mercury Lab<br><i>Jan 2026 - Jun 2026</i></span>
+      </summary>
+      <div class="paper">
+        <ul>
+          <li>Quantified total mercury in coyote fur and tissue (EPA 7473, AAS) to assess urban wildlife exposure to legacy pollutants</li>
+        </ul>
+      </div>
+    </details>
+
+  </main>
+
+</body>
+</html>
